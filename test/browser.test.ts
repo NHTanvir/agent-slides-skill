@@ -10,7 +10,7 @@ import { findBrowser, printPdf } from "../src/pdf.ts";
 import { render, temp } from "./helpers.ts";
 
 const browser = findBrowser();
-const options = { skip: browser ? false : "no Chrome or Edge on this computer", timeout: 60_000 };
+const options = { skip: browser ? false : "no Chrome or Edge on this computer", timeout: 120_000 };
 const crowded = `## Crowded\n${"- a bullet that is long enough to fill a good part of the line on the slide\n".repeat(13)}`;
 const deck = `# One\n\nNote: remember\n---\n## Two\n---\n${crowded}\n---\n## Four`;
 
@@ -23,10 +23,12 @@ async function open(t: TestContext, url: string, profile: string): Promise<Send>
   t.after(async () => { child.kill(); await closed; });
   const portFile = join(profile, "DevToolsActivePort");
   let port = "";
-  for (let i = 0; i < 200 && port === ""; i += 1) {
+  // A cold browser on a busy CI machine can need more than ten seconds.
+  for (let i = 0; i < 800 && port === ""; i += 1) {
     if (existsSync(portFile)) port = /^(\d+)\n/.exec(readFileSync(portFile, "utf8"))?.[1] ?? "";
     if (port === "") await sleep(50);
   }
+  assert.notEqual(port, "", "the browser did not start within 40 seconds");
   let page: { webSocketDebuggerUrl: string } | undefined;
   for (let i = 0; i < 100 && !page; i += 1) {
     const list = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()) as { type: string; webSocketDebuggerUrl: string }[];
