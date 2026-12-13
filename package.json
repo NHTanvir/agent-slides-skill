@@ -1,0 +1,51 @@
+{
+  "name": "agent-slides-skill",
+  "version": "0.1.0",
+  "description": "agent-slides-skill is a TypeScript skill and CLI that turns agent-written Markdown into single-file HTML slide decks.",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "ai-agents",
+    "presentation",
+    "slides",
+    "ai-slides",
+    "html-slides",
+    "markdown-slides",
+    "slide-deck",
+    "pdf-export",
+    "codex",
+    "opencode",
+    "skill-md",
+    "typescript"
+  ],
+  "homepage": "https://github.com/NHTanvir/agent-slides-skill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NHTanvir/agent-slides-skill.git"
+  },
+  "license": "MIT",
+  "author": "NHTanvir",
+  "type": "module",
+  "bin": {
+    "agent-slides-skill": "skills/agent-slides/scripts/agent-slides.mjs"
+  },
+  "files": [
+    "skills/agent-slides/scripts/agent-slides.mjs",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node22 --legal-comments=inline --outfile=skills/agent-slides/scripts/agent-slides.mjs",
+    "typecheck": "tsc",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "check": "npm run -s typecheck && npm run -s build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "marked": "18.4.1",
+    "typescript": "7.0.2"
+  }
+}
