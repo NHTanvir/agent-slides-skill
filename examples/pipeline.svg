@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" font-family="system-ui, sans-serif" font-size="30" text-anchor="middle">
+  <rect width="640" height="760" rx="24" fill="#ffffff"/>
+  <g fill="#eef2f8" stroke="#1d4fd8" stroke-width="4">
+    <rect x="120" y="50" width="400" height="120" rx="16"/>
+    <rect x="120" y="320" width="400" height="120" rx="16"/>
+    <rect x="50" y="590" width="240" height="120" rx="16"/>
+    <rect x="350" y="590" width="240" height="120" rx="16"/>
+  </g>
+  <g stroke="#12161c" stroke-width="4" fill="none">
+    <path d="M320 170v132"/><path d="M320 440v60H170v72"/><path d="M320 500h150v72"/>
+  </g>
+  <g fill="#12161c"><path d="M308 298h24l-12 20z"/><path d="M158 568h24l-12 20z"/><path d="M458 568h24l-12 20z"/>
+    <text x="320" y="120">deck.md</text><text x="320" y="390">agent-slides</text>
+    <text x="170" y="660">deck.html</text><text x="470" y="660">deck.pdf</text>
+  </g>
+</svg>
