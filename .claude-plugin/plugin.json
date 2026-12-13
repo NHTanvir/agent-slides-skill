@@ -1,0 +1,9 @@
+{
+  "name": "agent-slides",
+  "version": "0.1.0",
+  "description": "Turns agent-written Markdown into one self-contained HTML slide deck, with a linter and PDF export.",
+  "author": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
+  "homepage": "https://github.com/NHTanvir/agent-slides-skill",
+  "repository": "https://github.com/NHTanvir/agent-slides-skill",
+  "license": "MIT"
+}

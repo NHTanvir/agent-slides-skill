@@ -1,0 +1,7 @@
+{
+  "name": "agent-slides-skill",
+  "owner": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
+  "plugins": [
+    { "name": "agent-slides", "source": "./", "description": "Turns agent-written Markdown into one self-contained HTML slide deck, with a linter and PDF export.", "version": "0.1.0" }
+  ]
+}
